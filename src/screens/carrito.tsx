@@ -10,7 +10,7 @@ import { ScreenHeader } from "@/components/screen-header";
 import { Stepper } from "@/components/stepper";
 import { aUsd, aBs, tasas } from "@/data/mock";
 import type { RootStackParams, TabsParams } from "@/navigation/app-navigator";
-import { cambiarCantidad, eliminar, seleccionarItems, seleccionarTotalUsd, vaciar, useAppDispatch, useAppSelector } from "@/store";
+import { useApp } from "@/store";
 import { colors, fontFamily, radius, spacing } from "@/theme";
 
 type Props = CompositeScreenProps<
@@ -19,14 +19,12 @@ type Props = CompositeScreenProps<
 >;
 
 export default function CarritoScreen({ navigation }: Props) {
-  const dispatch = useAppDispatch();
-  const items = useAppSelector(seleccionarItems);
-  const totalUsd = useAppSelector(seleccionarTotalUsd);
+  const { items, totalUsd, cambiarCantidad, eliminar, vaciar } = useApp();
 
   const confirmarVaciar = () =>
     Alert.alert("Vaciar carrito", "¿Seguro que quieres eliminar todos los productos?", [
       { text: "Cancelar", style: "cancel" },
-      { text: "Vaciar", style: "destructive", onPress: () => dispatch(vaciar()) },
+      { text: "Vaciar", style: "destructive", onPress: vaciar },
     ]);
 
   return (
@@ -64,7 +62,7 @@ export default function CarritoScreen({ navigation }: Props) {
                 <Text style={styles.precio}>{aUsd(producto.precioUsd)} · {aBs(producto.precioUsd)}</Text>
               </View>
               <View style={styles.derecha}>
-                <Stepper cantidad={cantidad} onChange={(n) => dispatch(cambiarCantidad({ productoId: producto.id, cantidad: n }))} />
+                <Stepper cantidad={cantidad} onChange={(n) => cambiarCantidad(producto.id, n)} />
                 <View style={styles.filaMini}>
                   <Text style={styles.mini}>
                     {aUsd(producto.precioUsd * cantidad)} · Bs {Math.round(producto.precioUsd * cantidad * tasas.oficial).toLocaleString("es-VE")}
@@ -79,7 +77,7 @@ export default function CarritoScreen({ navigation }: Props) {
                   name="trash-outline"
                   size={20}
                   color={colors.redBright}
-                  onPress={() => dispatch(eliminar(producto.id))}
+                  onPress={() => eliminar(producto.id)}
                 />
               </View>
             </GlassCard>

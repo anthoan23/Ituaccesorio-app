@@ -8,7 +8,7 @@ import { GlassCard } from "@/components/glass-card";
 import { ScreenHeader } from "@/components/screen-header";
 import { METODOS_PAGO, aUsd, aBs, type MetodoPago } from "@/data/mock";
 import type { RootStackParams } from "@/navigation/app-navigator";
-import { seleccionarItems, seleccionarTotalUsd, vaciar, useAppDispatch, useAppSelector } from "@/store";
+import { useApp } from "@/store";
 import { colors, fontFamily, radius, spacing } from "@/theme";
 
 type Props = NativeStackScreenProps<RootStackParams, "Checkout">;
@@ -16,9 +16,7 @@ type Props = NativeStackScreenProps<RootStackParams, "Checkout">;
 const FECHA_HOY = new Date().toLocaleDateString("es-VE", { day: "2-digit", month: "2-digit", year: "numeric" });
 
 export default function CheckoutScreen({ navigation }: Props) {
-  const dispatch = useAppDispatch();
-  const items = useAppSelector(seleccionarItems);
-  const totalUsd = useAppSelector(seleccionarTotalUsd);
+  const { items, totalUsd, vaciar } = useApp();
   const [metodo, setMetodo] = useState<MetodoPago>(METODOS_PAGO[0]);
   const [referencia, setReferencia] = useState("");
   const [monto, setMonto] = useState("");
@@ -42,7 +40,7 @@ export default function CheckoutScreen({ navigation }: Props) {
       return;
     }
     const factura = `FAC-${Math.floor(100000 + Math.random() * 900000)}`;
-    dispatch(vaciar());
+    vaciar();
     navigation.replace("PagoExitoso", { factura, montoUsd: totalUsd });
   };
 

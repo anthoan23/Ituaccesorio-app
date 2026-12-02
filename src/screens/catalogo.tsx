@@ -8,7 +8,7 @@ import type { NativeStackScreenProps } from "@react-navigation/native-stack";
 import { AppButton } from "@/components/app-button";
 import { aUsd, aBs, PRODUCTOS, type Clase, type Producto } from "@/data/mock";
 import type { RootStackParams, TabsParams } from "@/navigation/app-navigator";
-import { agregar, useAppDispatch } from "@/store";
+import { useApp } from "@/store";
 import { colors, fontFamily, radius, spacing } from "@/theme";
 
 type Props = CompositeScreenProps<
@@ -21,7 +21,7 @@ type Filtro = "Todo" | Clase;
 const FILTROS: Filtro[] = ["Todo", "Teléfonos", "Repuestos", "Accesorios"];
 
 export default function CatalogoScreen({ navigation }: Props) {
-  const dispatch = useAppDispatch();
+  const { agregar } = useApp();
   const [busqueda, setBusqueda] = useState("");
   const [filtro, setFiltro] = useState<Filtro>("Todo");
 
@@ -35,7 +35,7 @@ export default function CatalogoScreen({ navigation }: Props) {
   }, [filtro, busqueda]);
 
   const confirmarAgregar = (p: Producto) => {
-    dispatch(agregar(p.id));
+    agregar(p.id);
     Alert.alert("Producto agregado", `${p.nombre} se añadió al carrito.`);
   };
 

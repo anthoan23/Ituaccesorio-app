@@ -8,11 +8,9 @@ import {
 } from "@expo-google-fonts/manrope";
 import { SpaceGrotesk_500Medium, SpaceGrotesk_700Bold } from "@expo-google-fonts/space-grotesk";
 import { SafeAreaProvider } from "react-native-safe-area-context";
-import { Provider } from "react-redux";
 import { View, ActivityIndicator, StyleSheet } from "react-native";
 
 import AppNavigator from "@/navigation/app-navigator";
-import { store } from "@/store";
 import { colors } from "@/theme";
 
 export default function App() {
@@ -34,12 +32,10 @@ export default function App() {
   }
 
   return (
-    <Provider store={store}>
-      <SafeAreaProvider>
-        <StatusBar style="light" />
-        <AppNavigator />
-      </SafeAreaProvider>
-    </Provider>
+    <SafeAreaProvider>
+      <StatusBar style="light" />
+      <AppNavigator />
+    </SafeAreaProvider>
   );
 }
 

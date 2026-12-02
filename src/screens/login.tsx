@@ -6,21 +6,20 @@ import { Field } from "@/components/field";
 import { AppButton } from "@/components/app-button";
 import { GlassCard } from "@/components/glass-card";
 import type { RootStackParams } from "@/navigation/app-navigator";
-import { iniciarSesion, limpiarMensaje, useAppDispatch, useAppSelector } from "@/store";
+import { useApp } from "@/store";
 import { colors, fontFamily, radius, spacing } from "@/theme";
 
 type Props = NativeStackScreenProps<RootStackParams, "Login">;
 
 export default function LoginScreen({ navigation }: Props) {
-  const dispatch = useAppDispatch();
-  const mensaje = useAppSelector((s) => s.auth.mensaje);
+  const { mensaje, iniciarSesion, limpiarMensaje } = useApp();
 
   useEffect(() => {
     if (mensaje) {
-      const t = setTimeout(() => dispatch(limpiarMensaje()), 4000);
+      const t = setTimeout(() => limpiarMensaje(), 4000);
       return () => clearTimeout(t);
     }
-  }, [mensaje, dispatch]);
+  }, [mensaje, limpiarMensaje]);
 
   return (
     <KeyboardAvoidingView style={styles.pantalla} behavior={Platform.OS === "ios" ? "padding" : undefined}>
@@ -48,7 +47,7 @@ export default function LoginScreen({ navigation }: Props) {
           </View>
         )}
 
-        <AppButton titulo="INICIAR SESIÓN" onPress={() => dispatch(iniciarSesion())} />
+        <AppButton titulo="INICIAR SESIÓN" onPress={iniciarSesion} />
       </GlassCard>
 
       <Pressable hitSlop={8} onPress={() => navigation.navigate("RegistroPaso1")}>

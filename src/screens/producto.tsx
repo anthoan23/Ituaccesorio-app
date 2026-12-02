@@ -9,7 +9,7 @@ import { ScreenHeader } from "@/components/screen-header";
 import { Stepper } from "@/components/stepper";
 import { PRODUCTOS, aUsd, aBs } from "@/data/mock";
 import type { RootStackParams } from "@/navigation/app-navigator";
-import { agregar, useAppDispatch } from "@/store";
+import { useApp } from "@/store";
 import { colors, fontFamily, radius, spacing } from "@/theme";
 
 type Props = NativeStackScreenProps<RootStackParams, "Producto">;
@@ -17,7 +17,7 @@ type Props = NativeStackScreenProps<RootStackParams, "Producto">;
 const MAX_CANTIDAD = 10;
 
 export default function ProductoScreen({ navigation, route }: Props) {
-  const dispatch = useAppDispatch();
+  const { agregar } = useApp();
   const producto = PRODUCTOS.find((p) => p.id === route.params.id);
   const [cantidad, setCantidad] = useState(1);
 
@@ -39,7 +39,7 @@ export default function ProductoScreen({ navigation, route }: Props) {
   const especificaciones = Object.entries(producto.specs);
 
   const agregarAlCarrito = () => {
-    for (let i = 0; i < cantidad; i += 1) dispatch(agregar(producto.id));
+    for (let i = 0; i < cantidad; i += 1) agregar(producto.id);
     Alert.alert(
       "Producto agregado",
       cantidad === 1

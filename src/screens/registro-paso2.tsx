@@ -6,16 +6,16 @@ import { AppButton } from "@/components/app-button";
 import { GlassCard } from "@/components/glass-card";
 import { ScreenHeader } from "@/components/screen-header";
 import type { RootStackParams } from "@/navigation/app-navigator";
-import { registrarCuenta, useAppDispatch } from "@/store";
+import { useApp } from "@/store";
 import { colors, fontFamily, radius, spacing } from "@/theme";
 
 type Props = NativeStackScreenProps<RootStackParams, "RegistroPaso2">;
 
 export default function RegistroPaso2Screen({ navigation }: Props) {
-  const dispatch = useAppDispatch();
+  const { registrarCuenta: guardarMensaje } = useApp();
 
   const finalizar = () => {
-    dispatch(registrarCuenta("Cuenta creada. Completa ahora tus datos personales."));
+    guardarMensaje("Cuenta creada. Completa ahora tus datos personales.");
     navigation.popToTop();
   };
 

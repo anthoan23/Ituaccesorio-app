@@ -6,12 +6,11 @@ import { AppButton } from "@/components/app-button";
 import { GlassCard } from "@/components/glass-card";
 import { OptionRow } from "@/components/option-row";
 import { ScreenHeader } from "@/components/screen-header";
-import { cerrarSesion, useAppDispatch, useAppSelector } from "@/store";
+import { useApp } from "@/store";
 import { colors, fontFamily, radius, spacing } from "@/theme";
 
 export default function PerfilScreen() {
-  const dispatch = useAppDispatch();
-  const usuario = useAppSelector((s) => s.auth.usuario);
+  const { usuario, cerrarSesion } = useApp();
   const [notificaciones, setNotificaciones] = useState(true);
 
   const proximamente = () => Alert.alert("Próximamente", "Esta función estará disponible muy pronto.");
@@ -19,7 +18,7 @@ export default function PerfilScreen() {
   const confirmarSalir = () =>
     Alert.alert("Cerrar sesión", "¿Seguro que quieres salir de tu cuenta?", [
       { text: "Cancelar", style: "cancel" },
-      { text: "Salir", style: "destructive", onPress: () => dispatch(cerrarSesion()) },
+      { text: "Salir", style: "destructive", onPress: cerrarSesion },
     ]);
 
   return (

@@ -2,7 +2,6 @@ import { Ionicons } from "@expo/vector-icons";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { NavigationContainer, type NavigatorScreenParams } from "@react-navigation/native";
-import { useSelector } from "react-redux";
 import { StyleSheet } from "react-native";
 
 import CatalogoScreen from "@/screens/catalogo";
@@ -16,8 +15,7 @@ import PagoExitosoScreen from "@/screens/pago-exitoso";
 import PerfilScreen from "@/screens/perfil";
 import ProductoScreen from "@/screens/producto";
 import { colors, fontFamily } from "@/theme";
-import { seleccionarCantidadTotal } from "@/store";
-import type { RootState } from "@/store";
+import { useApp } from "@/store";
 
 export type RootStackParams = {
   Login: undefined;
@@ -39,9 +37,9 @@ export type TabsParams = {
 const Stack = createNativeStackNavigator<RootStackParams>();
 const Tabs = createBottomTabNavigator<TabsParams>();
 
-/** Barra inferior: Catálogo | Trade-In | Carrito (con badge desde Redux). */
+/** Barra inferior: Catálogo | Trade-In | Carrito (con badge desde el store). */
 function BarraTabs() {
-  const cantidad = useSelector(seleccionarCantidadTotal);
+  const { cantidadTotal } = useApp();
 
   return (
     <Tabs.Navigator
@@ -70,7 +68,7 @@ function BarraTabs() {
         component={CarritoScreen}
         options={{
           title: "Carrito",
-          tabBarBadge: cantidad > 0 ? cantidad : undefined,
+          tabBarBadge: cantidadTotal > 0 ? cantidadTotal : undefined,
           tabBarBadgeStyle: styles.badge,
         }}
       />
@@ -80,7 +78,7 @@ function BarraTabs() {
 }
 
 export default function AppNavigator() {
-  const logueado = useSelector((s: RootState) => s.auth.logueado);
+  const { logueado } = useApp();
 
   return (
     <NavigationContainer>
